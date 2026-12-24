@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pong Game | Elsa Rahma</title>
+<style>
+:root{--bg:#101426;--panel:#1a2038;--accent:#7c8cff;--text:#f4f6ff;--muted:#aab2d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242b50,var(--bg) 60%);font-family:Arial,sans-serif;color:var(--text);display:flex;justify-content:center;padding:24px 14px}
+main{width:min(900px,100%)}a{color:#b9c2ff}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top h1{margin:8px 0;font-size:clamp(1.7rem,5vw,2.5rem)}.desc{color:var(--muted);margin-top:0}
+.panel{background:#171d33;border:1px solid #343d63;border-radius:18px;padding:14px;box-shadow:0 16px 40px #0004}
+canvas{display:block;width:100%;height:auto;aspect-ratio:800/460;background:#0b1020;border-radius:12px;border:1px solid #3a456c;touch-action:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.btn,select{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--accent);color:#11162b}.btn.secondary{background:#303957;color:var(--text)}select{background:#303957;color:white}.score{font-size:1.15rem;font-weight:bold;margin-left:auto}.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.help div{background:var(--panel);border-radius:12px;padding:12px;color:var(--muted);font-size:.92rem}.help strong{color:white}.mobile{display:flex;justify-content:space-between;gap:20px;margin-top:12px}.mobile div{display:flex;gap:8px}.mobile button{min-width:54px;padding:12px;border-radius:12px;border:1px solid #465078;background:#252d4a;color:white;font-size:1.1rem}.back{display:inline-block;margin:12px 0 18px;text-decoration:none}
+@media(min-width:700px){.mobile{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>🎮 Pong Game</h1><a href="index.html">← Kembali ke portofolio</a></div>
+  <p class="desc">Versi browser dari proyek Pong C++ Elsa Rahma. Pantulkan bola dan raih 7 poin untuk menang!</p>
+  <div class="panel">
+    <div class="controls">
+      <label for="mode">Mode permainan:</label>
+      <select id="mode"><option value="ai">Pemain vs Komputer</option><option value="two">Pemain 1 vs Pemain 2</option></select>
+      <button class="btn" id="start">Mulai / Lanjut</button>
+      <button class="btn secondary" id="reset">Ulangi</button>
+      <span class="score" id="score">0 : 0</span>
+    </div>
+    <canvas id="game" width="800" height="460" aria-label="Permainan Pong"></canvas>
+    <div class="mobile">
+      <div><button data-key="w">▲ P1</button><button data-key="s">▼ P1</button></div>
+      <div><button data-key="ArrowUp">▲ P2</button><button data-key="ArrowDown">▼ P2</button></div>
+    </div>
+  </div>
+  <div class="help">
+    <div><strong>Gerakkan pemain kiri</strong><br>Tekan W untuk naik dan S untuk turun.</div>
+    <div><strong>Gerakkan pemain kanan</strong><br>Gunakan tombol ↑ dan ↓. Pada mode komputer, pemain kanan dikendalikan AI.</div>
+    <div><strong>Target skor</strong><br>Pemain pertama yang mencapai 7 poin menang. Klik Ulangi untuk bermain lagi.</div>
+  </div>
+  <p class="desc">Dibuat untuk portofolio Elsa Rahma · Proyek asli C++ tersedia di <a href="https://github.com/bayuandikaa27-oss/PONG-Games-Terminal" target="_blank" rel="noopener">GitHub</a>.</p>
+</main>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const mode=document.getElementById('mode'),scoreEl=document.getElementById('score');
+const W=canvas.width,H=canvas.height,WIN=7;
+let leftY=H/2-48,rightY=H/2-48,ballX=W/2,ballY=H/2,vx=4,vy=2.5,leftScore=0,rightScore=0,running=false,finished=false;
+const paddleH=96,paddleW=12,keys={};
+function resetBall(direction=1){ballX=W/2;ballY=H/2;vx=4*direction;vy=(Math.random()>.5?1:-1)*(2+Math.random()*1.5)}
+function reset(){leftY=rightY=H/2-paddleH/2;leftScore=rightScore=0;running=false;finished=false;resetBall(Math.random()>.5?1:-1);scoreEl.textContent='0 : 0';draw()}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#0b1020';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#465078';ctx.setLineDash([9,12]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2,10);ctx.lineTo(W/2,H-10);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#eef1ff';ctx.fillRect(28,leftY,paddleW,paddleH);ctx.fillRect(W-40,rightY,paddleW,paddleH);
+ ctx.beginPath();ctx.arc(ballX,ballY,9,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#cbd2ff';ctx.font='bold 36px Arial';ctx.textAlign='center';ctx.fillText(leftScore,W*.25,52);ctx.fillText(rightScore,W*.75,52);
+ if(!running){ctx.fillStyle='#aeb8e8';ctx.font='bold 20px Arial';ctx.fillText(finished?'Permainan selesai!':'Klik “Mulai / Lanjut” untuk bermain',W/2,H-28)}
+}
+function clampPaddles(){leftY=Math.max(0,Math.min(H-paddleH,leftY));rightY=Math.max(0,Math.min(H-paddleH,rightY))}
+function step(){
+ if(running){
+  if(keys.w||keys.W)leftY-=6;if(keys.s||keys.S)leftY+=6;
+  if(mode.value==='two'){if(keys.ArrowUp)rightY-=6;if(keys.ArrowDown)rightY+=6}
+  else {let target=ballY-paddleH/2;rightY+=Math.max(-4.1,Math.min(4.1,target-rightY))}
+  clampPaddles();ballX+=vx;ballY+=vy;
+  if(ballY<9||ballY>H-9)vy*=-1;
+  if(vx<0&&ballX-9<40&&ballX>25&&ballY>leftY&&ballY<leftY+paddleH){vx=Math.abs(vx)*1.04;vy+=((ballY-(leftY+paddleH/2))/20)}
+  if(vx>0&&ballX+9>W-40&&ballX<W-25&&ballY>rightY&&ballY<rightY+paddleH){vx=-Math.abs(vx)*1.04;vy+=((ballY-(rightY+paddleH/2))/20)}
+  if(ballX<0){rightScore++;scoreEl.textContent=leftScore+' : '+rightScore;resetBall(1)}
+  if(ballX>W){leftScore++;scoreEl.textContent=leftScore+' : '+rightScore;resetBall(-1)}
+  if(leftScore>=WIN||rightScore>=WIN){running=false;finished=true}
+ }
+ draw();requestAnimationFrame(step)
+}
+document.getElementById('start').addEventListener('click',()=>{if(!finished)running=!running;draw()});
+document.getElementById('reset').addEventListener('click',reset);
+mode.addEventListener('change',reset);
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('[data-key]').forEach(btn=>{
+ const k=btn.dataset.key;
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>keys[k]=false));
+});
+reset();step();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Elsa Rahma</title>
+  <style>
+    :root { --blue:#536dfe; --purple:#8b5cf6; --ink:#20243a; --muted:#626b82; --paper:#ffffff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#f5f7ff; line-height:1.6; }
+    header { padding:64px 20px 58px; text-align:center; color:white; background:linear-gradient(135deg,#526dfe,#9064e8); }
+    header .eyebrow { letter-spacing:2px; font-size:.8rem; font-weight:bold; opacity:.9; }
+    h1 { margin:12px 0 8px; font-size:clamp(2.2rem,7vw,4rem); }
+    header p { margin:0 auto; max-width:600px; font-size:1.05rem; }
+    nav { display:flex; justify-content:center; gap:22px; flex-wrap:wrap; padding:14px; background:white; box-shadow:0 4px 18px #20243a0d; }
+    nav a { color:#4d58bc; text-decoration:none; font-weight:bold; font-size:.95rem; }
+    main { width:min(1000px,92%); margin:38px auto 60px; }
+    section { margin:30px 0; }
+    .section-title { margin-bottom:16px; font-size:1.65rem; }
+    .intro, .project, .volunteer { background:var(--paper); border-radius:20px; padding:25px; box-shadow:0 10px 28px #2c3b650c; }
+    .intro p { margin:0; color:var(--muted); }
+    .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+    .project { display:flex; flex-direction:column; align-items:flex-start; }
+    .project .number { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; color:white; background:linear-gradient(135deg,var(--blue),var(--purple)); font-weight:bold; }
+    .project h3 { margin:15px 0 5px; }
+    .project p { color:var(--muted); margin:0 0 20px; flex:1; }
+    .button { display:inline-block; padding:11px 16px; border-radius:11px; background:var(--blue); color:white; text-decoration:none; font-weight:bold; transition:transform .15s,opacity .15s; }
+    .button:hover { transform:translateY(-2px); opacity:.9; }
+    .volunteer { display:grid; grid-template-columns:1.4fr .8fr; gap:24px; align-items:center; }
+    .volunteer h3 { margin:0 0 8px; }
+    .volunteer p { color:var(--muted); margin:0 0 10px; }
+    .cert-preview { background:#eef1ff; border:1px solid #dce2ff; border-radius:16px; padding:20px; text-align:center; }
+    .cert-preview .icon { font-size:2.7rem; }
+    .cert-preview strong { display:block; margin:5px 0 12px; }
+    footer { text-align:center; color:var(--muted); padding:22px; font-size:.9rem; }
+    @media(max-width:650px) { .volunteer { grid-template-columns:1fr; } header { padding-top:48px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">PORTOFOLIO MAHASISWA</div>
+    <h1>Halo, aku Elsa Rahma!</h1>
+    <p>Mahasiswa Sistem Informasi yang sedang belajar, mencoba hal baru, dan mengumpulkan pengalaman lewat tugas serta kegiatan kampus.</p>
+  </header>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#projek">Projek & Tugas</a>
+    <a href="#volunteer">Volunteer</a>
+  </nav>
+  <main>
+    <section id="tentang">
+      <div class="intro">
+        <h2 class="section-title">Tentang Aku</h2>
+        <p>Hai! Aku Elsa Rahma, mahasiswa Sistem Informasi. Website ini berisi beberapa tugas kuliah yang aku kerjakan dan pengalaman kegiatan kampus yang pernah aku ikuti. Semoga portofolio ini bisa terus berkembang seiring aku belajar hal baru.</p>
+      </div>
+    </section>
+    <section id="projek">
+      <h2 class="section-title">Projek & Tugas</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="number">01</div>
+          <h3>IEEE 754</h3>
+          <p>Video penjelasan tentang representasi bilangan menggunakan standar IEEE 754.</p>
+          <a class="button" href="https://youtu.be/PQvNJdF8Jyc?si=H6FEvibZ_IrBV4bB" target="_blank" rel="noopener noreferrer">Tonton Video ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">02</div>
+          <h3>Cara Kerja CPU</h3>
+          <p>Video yang membahas gambaran cara kerja CPU dalam memproses instruksi.</p>
+          <a class="button" href="https://youtu.be/3Jm7Y4UZ3_8?si=5lQduNPKDehpGTOq" target="_blank" rel="noopener noreferrer">Tonton Video ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">03</div>
+          <h3>Perkalian Biner</h3>
+          <p>Video penjelasan tentang cara melakukan perkalian bilangan biner.</p>
+          <a class="button" href="https://youtu.be/CZp_iv5D8ME?si=n78Bensl2GrlFwxj" target="_blank" rel="noopener noreferrer">Tonton Video ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">04</div>
+          <h3>Pong Game — C++</h3>
+          <p>Game Pong berbasis terminal yang dibuat menggunakan C++. Pemain menggerakkan papan untuk memantulkan bola dan mendapatkan poin.</p>
+          <a class="button" href="pong.html">Mainkan Game ↗</a>
+          <a class="button" style="margin-top:8px;background:#303957" href="https://github.com/bayuandikaa27-oss/PONG-Games-Terminal" target="_blank" rel="noopener noreferrer">Lihat Kode di GitHub ↗</a>
+        </article>
+      </div>
+    </section>
+    <section id="volunteer">
+      <h2 class="section-title">Pengalaman Volunteer</h2>
+      <div class="volunteer">
+        <div>
+          <h3>Volunteer — Computer Science Showdown 3.0</h3>
+          <p><strong>25 Oktober – 22 November 2026</strong></p>
+          <p>Aku menjadi volunteer dalam acara Computer Science Showdown 3.0 Tahun 2026 dengan tema “Dare to Grow, Ready to Glow”, yang diselenggarakan oleh Himpunan Mahasiswa Jurusan Ilmu Komputer (Himakom), FMIPA Universitas Lampung.</p>
+          <p>Pengalaman ini menjadi kesempatan untuk ikut terlibat dalam kegiatan kampus dan menambah pengalaman baru.</p>
+        </div>
+        <div class="cert-preview">
+          <div class="icon">📜</div>
+          <strong>Sertifikat Volunteer</strong>
+          <p>Computer Science Showdown 3.0 · 2026</p>
+          <a class="button" href="sertifikat-elsa-rahma.pdf" target="_blank" rel="noopener noreferrer">Lihat Sertifikat ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Elsa Rahma · Dibuat dengan semangat belajar ✨</footer>
+</body>
+</html>
